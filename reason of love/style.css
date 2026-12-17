@@ -73,9 +73,9 @@ p.lead{font-size:var(--fs-lead);font-style:italic;max-width:660px;margin:1.4rem 
 .sign{opacity:0;transition:opacity 1.2s ease;text-align:right;margin-top:1rem}.sign.on{opacity:1}
 @keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 .ask{display:none;margin-top:2rem;width:100%}.ask.show{display:block;animation:rise 1s var(--ease) both}
-.choices{display:flex;flex-wrap:wrap;gap:1rem 1.2rem;justify-content:center;align-items:center;align-content:center;margin-top:1rem;position:relative;min-height:80px;transition:min-height .55s cubic-bezier(.34,1.3,.5,1)}
-#noBtn{white-space:nowrap;max-width:100%;transition:left .55s cubic-bezier(.34,1.3,.5,1),top .55s cubic-bezier(.34,1.3,.5,1),transform .55s cubic-bezier(.34,1.3,.5,1),opacity .5s ease,background .5s var(--ease),color .5s var(--ease)}
-#yesBtn{white-space:nowrap;transition:font-size .55s cubic-bezier(.34,1.3,.5,1),padding .55s cubic-bezier(.34,1.3,.5,1),min-height .55s cubic-bezier(.34,1.3,.5,1),background .5s var(--ease),color .5s var(--ease),box-shadow .5s var(--ease)}
+.choices{display:flex;flex-wrap:wrap;gap:1rem 1.2rem;justify-content:center;align-items:center;align-content:center;margin-top:1rem;position:relative;min-height:80px;transition:min-height .35s cubic-bezier(.22,.61,.36,1)}
+#noBtn{white-space:nowrap;max-width:100%;transition:left .42s cubic-bezier(.34,1.3,.5,1),top .42s cubic-bezier(.34,1.3,.5,1),transform .42s cubic-bezier(.34,1.3,.5,1),opacity .4s ease,background .5s var(--ease),color .5s var(--ease)}
+#yesBtn{white-space:nowrap;transition:font-size .42s cubic-bezier(.34,1.3,.5,1),padding .42s cubic-bezier(.34,1.3,.5,1),min-height .42s cubic-bezier(.34,1.3,.5,1),background .5s var(--ease),color .5s var(--ease),box-shadow .5s var(--ease)}
 .final{position:fixed;inset:0;background:var(--maroon-deep);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50;opacity:0;pointer-events:none;transition:opacity 1.6s ease;text-align:center;padding:2rem;overflow-y:auto}
 .final.show{opacity:1;pointer-events:auto}
 .float-heart{position:fixed;pointer-events:none;color:var(--cream);z-index:60;animation:up 2s ease-out forwards}

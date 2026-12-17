@@ -19,7 +19,7 @@ addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.cassette,.c
 let sRaf=0;
 const stopSoft=()=>cancelAnimationFrame(sRaf);
 ['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,stopSoft,{passive:true}));
-const softScrollTo=(y,dur)=>{
+const softScrollTo=(y,dur,out)=>{
   cancelAnimationFrame(sRaf);
   const from=scrollY,max0=()=>Math.max(0,document.documentElement.scrollHeight-innerHeight);
   const to=Math.max(0,y),dist=to-from;
@@ -28,7 +28,7 @@ const softScrollTo=(y,dur)=>{
   const d=calm?1:(dur||Math.min(1800,Math.max(900,Math.abs(dist)*1.4)));
   const t0=performance.now();
   const step=now=>{
-    const t=Math.min(1,(now-t0)/d),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+    const t=Math.min(1,(now-t0)/d),e=out?1-Math.pow(1-t,3):(t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2);
     scrollTo(0,Math.min(max0(),from+dist*e));
     if(t<1)sRaf=requestAnimationFrame(step);
   };
@@ -144,8 +144,8 @@ pages['3']=()=>{
     fleeT=setTimeout(()=>{
       if(!live||!box.isConnected)return;
       const r=box.getBoundingClientRect(),hh=Math.max(r.height,ch);
-      if(r.top+hh>innerHeight*.94||r.top<innerHeight*.04)softScrollTo(scrollY+r.top+hh/2-innerHeight/2,1200);
-    },650);
+      if(r.top+hh>innerHeight*.94||r.top<innerHeight*.04)softScrollTo(scrollY+r.top+hh/2-innerHeight/2,720,true);
+    },50);
   };
   no.addEventListener('mouseenter',run);
   no.addEventListener('touchstart',e=>{e.preventDefault();run()},{passive:false});
