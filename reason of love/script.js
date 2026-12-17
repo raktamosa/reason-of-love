@@ -1,7 +1,6 @@
-if(document.body.dataset.page!=='1'){location.replace('index.html');throw 0}
 const NAME='Jemina';
 const HOME_TZ='Asia/Jakarta',HOME_LABEL='WIB',HOME_PLACE='tempat Udeputi';
-const MUSIK='music/until i found you 2.mp3';
+const MUSIK='music/until i found you.mp3';
 let cleanup=null;const pages={};
 const c=document.getElementById('petals'),x=c.getContext('2d');let W,H;
 const fit=()=>{W=c.width=innerWidth;H=c.height=innerHeight};fit();addEventListener('resize',fit);
@@ -16,6 +15,31 @@ h.style.left=px+(Math.random()*60-30)+'px';h.style.top=py+(Math.random()*30-15)+
 document.body.appendChild(h);setTimeout(()=>h.remove(),2000)}}
 addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.cassette,.cpanel'))return;burst(e.clientX,e.clientY,3)});
 
+
+let sRaf=0;
+const stopSoft=()=>cancelAnimationFrame(sRaf);
+['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,stopSoft,{passive:true}));
+const softScrollTo=(y,dur)=>{
+  cancelAnimationFrame(sRaf);
+  const from=scrollY,max0=()=>Math.max(0,document.documentElement.scrollHeight-innerHeight);
+  const to=Math.max(0,y),dist=to-from;
+  if(Math.abs(Math.min(to,max0())-from)<4)return;
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const d=calm?1:(dur||Math.min(1800,Math.max(900,Math.abs(dist)*1.4)));
+  const t0=performance.now();
+  const step=now=>{
+    const t=Math.min(1,(now-t0)/d),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+    scrollTo(0,Math.min(max0(),from+dist*e));
+    if(t<1)sRaf=requestAnimationFrame(step);
+  };
+  sRaf=requestAnimationFrame(step);
+};
+const nudgeTo=(el,pos=.6,force)=>{
+  if(!el||!el.isConnected)return;
+  const r=el.getBoundingClientRect();
+  if(!force&&r.top>=innerHeight*.06&&r.bottom<=innerHeight*.94)return;
+  softScrollTo(scrollY+r.top+r.height/2-innerHeight*pos);
+};
 
 function reveal(el,text,gap=45,done,tick){
   el.innerHTML='';const words=[];
@@ -43,6 +67,7 @@ pages['1']=()=>{
     setTimeout(()=>{el.style.opacity=0;setTimeout(()=>{k=(k+1)%lines.length;show()},1200)},3400)};
   setTimeout(show,1200);
   document.getElementById('bigHeart').addEventListener('click',e=>{burst(e.clientX,e.clientY,14)});
+  setTimeout(()=>{if(live)nudgeTo(document.querySelector('main .btn'),.7)},2600);
   return ()=>{live=false};
 };
 pages['2']=()=>{
@@ -50,7 +75,7 @@ pages['2']=()=>{
   document.querySelectorAll('.card').forEach(card=>card.addEventListener('click',()=>{
     if(!card.classList.contains('flip')){card.classList.add('flip');opened++;
       cnt.textContent=opened<4?`${opened} dari 4 alasan terbuka`:'…dan sebenarnya masih ada ribuan alasan lainnya.';
-      if(opened===4){const b=document.getElementById('nextBtn');b.classList.remove('show');b.style.display='inline-block';void b.offsetWidth;setTimeout(()=>b.classList.add('show'),700)}}
+      if(opened===4){const b=document.getElementById('nextBtn');b.classList.remove('show');b.style.display='inline-block';void b.offsetWidth;setTimeout(()=>b.classList.add('show'),700);setTimeout(()=>nudgeTo(b,.6),1100)}}
   }));
 };
 pages['3']=()=>{
@@ -70,13 +95,13 @@ pages['3']=()=>{
     setTimeout(()=>{env.style.display='none';document.querySelector('.hint').style.display='none';letter.classList.add('show');
       skip=reveal(document.getElementById('letterText'),text,45,()=>{
         if(!live)return;auto=false;wr.classList.add('done');sign&&sign.classList.add('on');ask.classList.add('show');
-        setTimeout(()=>ask.scrollIntoView({behavior:'smooth',block:'center'}),500)},follow)},1250)});
+        setTimeout(()=>{if(live)nudgeTo(ask,.5,true)},600)},follow)},1250)});
 
   letter.addEventListener('click',()=>{skip&&skip()});
   const no=document.getElementById('noBtn'),yes=document.getElementById('yesBtn'),box=document.querySelector('.choices');
   const msgs=['yakin?','coba pikir lagi…','masa sih?','jangan dong','hehe nggak bisa','pilih yang itu dong','yah…','dadah'];
   const LIMIT=8;
-  let m=0,esc=0,last=0,gone=false,base=null,pos=null;
+  let m=0,esc=0,last=0,gone=false,base=null,pos=null,fleeT=0;
   const measure=()=>{const cs=getComputedStyle(yes);base={f:parseFloat(cs.fontSize),pv:parseFloat(cs.paddingTop),ph:parseFloat(cs.paddingLeft),mh:parseFloat(cs.minHeight)||0,w:yes.offsetWidth,h:yes.offsetHeight}};
   const run=()=>{
     const now=Date.now();if(gone||now-last<260)return;last=now;
@@ -115,7 +140,12 @@ pages['3']=()=>{
       pos={x:best.cx-nw/2,y:best.cy-nh/2};
       no.style.left=pos.x+'px';no.style.top=pos.y+'px';no.style.transform='scale('+s+')';
     }
-    setTimeout(()=>{const r=box.getBoundingClientRect();if(r.bottom>innerHeight||r.top<0)box.scrollIntoView({behavior:'smooth',block:'center'})},350);
+    clearTimeout(fleeT);
+    fleeT=setTimeout(()=>{
+      if(!live||!box.isConnected)return;
+      const r=box.getBoundingClientRect(),hh=Math.max(r.height,ch);
+      if(r.top+hh>innerHeight*.94||r.top<innerHeight*.04)softScrollTo(scrollY+r.top+hh/2-innerHeight/2,1200);
+    },650);
   };
   no.addEventListener('mouseenter',run);
   no.addEventListener('touchstart',e=>{e.preventDefault();run()},{passive:false});
@@ -144,7 +174,7 @@ pages['3']=()=>{
     swap.addEventListener('click',()=>{homeView=!homeView;clock()});
     const tick=()=>{const s=Math.max(0,Math.floor((Date.now()-st)/1000));set('tD',p(Math.floor(s/86400)));set('tH',p(Math.floor(s/3600)%24));set('tM',p(Math.floor(s/60)%60));set('tS',p(s%60))};
     clock();tick();iv=setInterval(tick,1000)});
-  return ()=>{live=false;auto=false;cancelAnimationFrame(raf);clearInterval(iv);['wheel','touchmove'].forEach(ev=>removeEventListener(ev,stopAuto))};
+  return ()=>{live=false;auto=false;cancelAnimationFrame(raf);clearInterval(iv);clearTimeout(fleeT);['wheel','touchmove'].forEach(ev=>removeEventListener(ev,stopAuto))};
 };
 
 (function(){
@@ -154,7 +184,7 @@ pages['3']=()=>{
 
   const a=new Audio();a.src=MUSIK;a.loop=true;a.preload='auto';
   const sv=parseFloat(LS.get('jm_vol'));a.volume=isNaN(sv)?.6:clamp(sv,0,1);
-  let want=true;
+  let want=LS.get('jm_on')!=='0';
 
   const holder=document.createElement('div');
   holder.innerHTML=`<div class="cassette" id="cassette" role="button" tabindex="0" aria-label="Pemutar musik">
@@ -179,20 +209,27 @@ pages['3']=()=>{
   const sync=()=>{const on=!a.paused;cass.classList.toggle('playing',on);playBtn.innerHTML=on?PAUSE:PLAY};
   sync();a.addEventListener('play',sync);a.addEventListener('pause',sync);
   playBtn.addEventListener('click',()=>{
-    if(a.paused){want=true;a.play().catch(()=>{})}
-    else{want=false;a.pause()}
+    if(a.paused){want=true;LS.set('jm_on','1');a.play().catch(()=>{})}
+    else{want=false;LS.set('jm_on','0');a.pause()}
   });
   vol.addEventListener('input',()=>{a.volume=+vol.value;LS.set('jm_vol',String(a.volume))});
 
+  const st0=LS.get('jm_src'),t0=parseFloat(LS.get('jm_t'));
+  if(st0===MUSIK&&t0>0)a.addEventListener('loadedmetadata',()=>{if(isFinite(a.duration)&&a.duration>0)a.currentTime=t0%a.duration},{once:true});
+  LS.set('jm_src',MUSIK);
+  let lastSave=0;const saveT=()=>LS.set('jm_t',String(a.currentTime));
+  a.addEventListener('timeupdate',()=>{const n=Date.now();if(n-lastSave>1000){lastSave=n;saveT()}});
+  addEventListener('pagehide',saveT);
   document.addEventListener('visibilitychange',()=>{
-    if(!document.hidden&&want&&a.paused)a.play().catch(()=>{});
+    if(document.hidden){saveT();return}
+    if(want&&a.paused)a.play().catch(()=>{});
   });
   addEventListener('pageshow',e=>{if(e.persisted&&want&&a.paused)a.play().catch(()=>{})});
   if('mediaSession' in navigator){
     try{
       navigator.mediaSession.metadata=new MediaMetadata({title:'Lagu untukmu',artist:'Udeputi'});
-      navigator.mediaSession.setActionHandler('play',()=>{want=true;a.play().catch(()=>{})});
-      navigator.mediaSession.setActionHandler('pause',()=>{want=false;a.pause()});
+      navigator.mediaSession.setActionHandler('play',()=>{want=true;LS.set('jm_on','1');a.play().catch(()=>{})});
+      navigator.mediaSession.setActionHandler('pause',()=>{want=false;LS.set('jm_on','0');a.pause()});
     }catch(e){}
   }
 
@@ -301,6 +338,7 @@ const setup=()=>{
       document.title=doc.title;
       document.body.dataset.page=doc.body.dataset.page;
       if(push)history.pushState(null,'',href);
+      stopSoft();
       scrollTo(0,0);
       setup();
     }catch(err){
