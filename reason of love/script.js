@@ -11,7 +11,7 @@ const dx=p.x-mx,dy=p.y-my,dist=Math.hypot(dx,dy);if(dist<90&&dist>0){p.x+=dx/dis
 if(p.y>H+10){p.y=-10;p.x=Math.random()*W}
 x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle='rgba(244,234,219,.35)';x.beginPath();x.ellipse(0,0,p.r,p.r*.6,0,0,7);x.fill();x.restore()});requestAnimationFrame(loop)})();
 function burst(px,py,n=6){for(let i=0;i<n;i++){const h=document.createElement('div');h.className='float-heart';h.textContent='♥';
-h.style.left=px+(Math.random()*60-30)+'px';h.style.top=py+(Math.random()*30-15)+'px';h.style.fontSize=(12+Math.random()*16)+'px';
+h.style.left=px+(Math.random()*60-30)+'px';h.style.top=py+(Math.random()*30-15)+'px';h.style.fontSize=(12+Math.random()*16)*(innerWidth<=640?.65:1)+'px';
 document.body.appendChild(h);setTimeout(()=>h.remove(),2000)}}
 addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.cassette,.cpanel'))return;burst(e.clientX,e.clientY,3)});
 
