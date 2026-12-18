@@ -182,6 +182,8 @@ pages['3']=()=>{
   const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
   const PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
 
+  const navE=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+  if(navE&&navE.type==='reload'){LS.set('jm_t','0');LS.set('jm_on','1')}
   const a=new Audio();a.src=MUSIK;a.loop=true;a.preload='auto';
   const sv=parseFloat(LS.get('jm_vol'));a.volume=isNaN(sv)?.6:clamp(sv,0,1);
   let want=LS.get('jm_on')!=='0';
@@ -214,8 +216,6 @@ pages['3']=()=>{
   });
   vol.addEventListener('input',()=>{a.volume=+vol.value;LS.set('jm_vol',String(a.volume))});
 
-  const navE=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
-  if(navE&&navE.type==='reload')LS.set('jm_t','0');
   const st0=LS.get('jm_src'),t0=parseFloat(LS.get('jm_t'));
   if(st0===MUSIK&&t0>0)a.addEventListener('loadedmetadata',()=>{if(isFinite(a.duration)&&a.duration>0)a.currentTime=t0%a.duration},{once:true});
   LS.set('jm_src',MUSIK);
