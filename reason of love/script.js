@@ -214,6 +214,8 @@ pages['3']=()=>{
   });
   vol.addEventListener('input',()=>{a.volume=+vol.value;LS.set('jm_vol',String(a.volume))});
 
+  const navE=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+  if(navE&&navE.type==='reload')LS.set('jm_t','0');
   const st0=LS.get('jm_src'),t0=parseFloat(LS.get('jm_t'));
   if(st0===MUSIK&&t0>0)a.addEventListener('loadedmetadata',()=>{if(isFinite(a.duration)&&a.duration>0)a.currentTime=t0%a.duration},{once:true});
   LS.set('jm_src',MUSIK);
