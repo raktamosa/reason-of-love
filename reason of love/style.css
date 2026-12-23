@@ -180,3 +180,13 @@ footer{position:fixed;left:0;right:0;bottom:0;z-index:55;text-align:center;paddi
   --accent-ink:#ff9eb5;
   color:var(--accent);
 }
+/* PC: tetap 4 sejajar, penghitung di bawah kartu */
+.cards .counter{grid-column:1/-1;order:1;margin-top:.6rem}
+
+/* HP: kartu 1:1, 2 atas + 2 bawah, penghitung di tengah */
+@media (max-width:640px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;max-width:420px}
+  .card{height:auto;max-height:none;aspect-ratio:1/1}
+  .cards .counter{order:0;margin:.2rem 0}
+  .card .front img{object-position:center top}
+}
