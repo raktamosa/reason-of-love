@@ -1,4 +1,4 @@
-const RESET_VER='0'; 
+const RESET_VER='1'; 
 try{
   if((localStorage.getItem('jm_reset')||'0')!==RESET_VER){
     localStorage.removeItem('jm_start');
