@@ -1,3 +1,11 @@
+const RESET_VER='0'; 
+try{
+  if((localStorage.getItem('jm_reset')||'0')!==RESET_VER){
+    localStorage.removeItem('jm_start');
+    localStorage.setItem('jm_reset',RESET_VER);
+  }
+}catch(e){}
+
 const NAME='Jemina';
 const HOME_TZ='Asia/Jakarta',HOME_LABEL='WIB',HOME_PLACE='tempat Udeputi';
 const MUSIK='music/until i found you 2.mp3';
